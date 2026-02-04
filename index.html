@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Random Password Generator</title>
+
+    <style>
+        :root {
+            --primary: #5a67d8;
+            --primary-dark: #434190;
+            --bg: linear-gradient(135deg, #667eea, #764ba2);
+            --card-bg: #ffffff;
+            --text-dark: #2d3748;
+            --border: #e2e8f0;
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            margin: 0;
+            height: 100vh;
+            background: var(--bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .container {
+            background: var(--card-bg);
+            width: 380px;
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: var(--text-dark);
+            letter-spacing: 1px;
+        }
+
+        .field {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: #4a5568;
+        }
+
+        input[type="number"] {
+            width: 100%;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            font-size: 1rem;
+        }
+
+        .options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .options label {
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 20px;
+            background: var(--primary);
+            color: white;
+            font-size: 1rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .output {
+            margin-top: 20px;
+            padding: 14px;
+            background: #f7fafc;
+            border-radius: 8px;
+            border: 1px dashed var(--border);
+            font-family: monospace;
+            text-align: center;
+            word-break: break-all;
+            min-height: 40px;
+            color: #1a202c;
+        }
+
+        .copy-btn {
+            margin-top: 10px;
+            background: #38a169;
+        }
+
+        .copy-btn:hover {
+            background: #2f855a;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Password Generator</h2>
+
+    <div class="field">
+        <label>Password Length</label>
+        <input type="number" id="length" value="10" min="1">
+    </div>
+
+    <div class="options">
+        <label><input type="checkbox" id="upper" checked> Uppercase</label>
+        <label><input type="checkbox" id="lower" checked> Lowercase</label>
+        <label><input type="checkbox" id="number" checked> Numbers</label>
+        <label><input type="checkbox" id="symbol" checked> Symbols</label>
+    </div>
+
+    <button onclick="createPassword()">Generate Password</button>
+
+    <div id="output" class="output">Your password will appear here</div>
+
+    <button class="copy-btn" onclick="copyPassword()">Copy Password</button>
+</div>
+
+<script>
+    function RandomPassword(length, upper, lower, number, symbol) {
+        const upperChars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+        const lowerChars = "abcdefghijklmnopqrstuvwxyz";
+        const numberChars = "0123456789";
+        const symbolChars = "!@#$%^&*()_+[]{}<>?";
+
+        let allowedChars = "";
+        let password = "";
+
+        if (upper) allowedChars += upperChars;
+        if (lower) allowedChars += lowerChars;
+        if (number) allowedChars += numberChars;
+        if (symbol) allowedChars += symbolChars;
+
+        if (length <= 0) return "Invalid length";
+        if (allowedChars.length === 0) return "Select at least one option";
+
+        for (let i = 0; i < length; i++) {
+            const randomIndex = Math.floor(Math.random() * allowedChars.length);
+            password += allowedChars[randomIndex];
+        }
+
+        return password;
+    }
+
+    function createPassword() {
+        const length = document.getElementById("length").value;
+        const upper = document.getElementById("upper").checked;
+        const lower = document.getElementById("lower").checked;
+        const number = document.getElementById("number").checked;
+        const symbol = document.getElementById("symbol").checked;
+
+        const password = RandomPassword(length, upper, lower, number, symbol);
+        document.getElementById("output").innerText = password;
+    }
+
+    function copyPassword() {
+        const text = document.getElementById("output").innerText;
+        navigator.clipboard.writeText(text);
+        alert("Password copied to clipboard!");
+    }
+</script>
+
+</body>
+</html>
